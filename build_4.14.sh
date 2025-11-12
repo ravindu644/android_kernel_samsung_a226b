@@ -40,9 +40,16 @@ export LD_LIBRARY_PATH="${HOME}/clang-r383902b/lib:${HOME}/clang-r383902b/lib64:
 export BUILD_CROSS_COMPILE="${HOME}/toolchains/gcc/arm-gnu-toolchain-14.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
 export BUILD_CC="${HOME}/toolchains/clang-r383902b/bin/clang"
 
+# From the OEM build script
+export ANDROID_MAJOR_VERSION=r
+export KCFLAGS=-w
+export CONFIG_SECTION_MISMATCH_WARN_ONLY=y
+
 # Build options for the kernel
 export BUILD_OPTIONS=(
     HOSTLDLIBS="-lyaml"
+    KCFLAGS=-w
+    CONFIG_SECTION_MISMATCH_WARN_ONLY=y
     -C "${KERNEL_ROOT}"
     O="${KERNEL_ROOT}/out"
     -j"$(nproc)"
